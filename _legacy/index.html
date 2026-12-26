@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow,noarchive">
+    <title>Admin Dashboard | TU Sathi</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="db-layout">
+        <!-- Mobile Overlay -->
+        <div class="db-overlay" id="sidebarOverlay"></div>
+
+        <!-- Sidebar -->
+        <aside class="db-sidebar" id="sidebar">
+            <div class="db-brand">
+                <div class="db-brand-mark">TU</div>
+                <div>
+                    <strong>TU Sathi</strong>
+                    <small>Admin Dashboard</small>
+                </div>
+            </div>
+
+            <nav class="db-nav" aria-label="Admin navigation">
+                <div class="db-nav-label">Main</div>
+                <button class="db-nav-item active" data-section="overview">
+                    <i class="bi bi-grid-1x2"></i> Overview
+                </button>
+
+                <div class="db-nav-label">Academics</div>
+                <button class="db-nav-item" data-section="courses">
+                    <i class="bi bi-mortarboard"></i> Faculties / Courses
+                </button>
+                <button class="db-nav-item" data-section="subjects">
+                    <i class="bi bi-book"></i> Subjects
+                </button>
+                <button class="db-nav-item" data-section="chapters">
+                    <i class="bi bi-journal-text"></i> Chapters Content
+                </button>
+                <button class="db-nav-item" data-section="resources">
+                    <i class="bi bi-file-earmark-pdf"></i> Notes, Syllabus & Papers
+                </button>
+
+                <div class="db-nav-label">Updates & Community</div>
+                <button class="db-nav-item" data-section="notices">
+                    <i class="bi bi-megaphone"></i> TU News & Notices
+                </button>
+                <button class="db-nav-item" data-section="contributions">
+                    <i class="bi bi-cloud-upload"></i> Contributed Notes
+                    <span class="db-nav-badge" id="navPendingBadge" style="display:none;">0</span>
+                </button>
+                <button class="db-nav-item" data-section="scraper">
+                    <i class="bi bi-arrow-repeat"></i> TU Official Sync
+                </button>
+                <button class="db-nav-item" data-section="inquiries">
+                    <i class="bi bi-envelope"></i> Messages & Subscribers
+                </button>
+            </nav>
+
+            <div class="db-sidebar-footer">
+                <a href="/" target="_blank" class="btn btn-ghost-light btn-sm">
+                    <i class="bi bi-box-arrow-up-right"></i> Open Website
+                </a>
+                <button id="logoutBtn" class="btn btn-ghost-light btn-sm">
+                    <i class="bi bi-box-arrow-right"></i> Sign Out
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <div class="db-main">
+            <header class="db-topbar">
+                <div class="db-topbar-left">
+                    <button class="db-menu-btn" id="menuBtn" aria-label="Open menu">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <h1 class="db-page-title" id="pageTitle">Dashboard Overview</h1>
+                </div>
+                <div class="db-topbar-right">
+                    <span class="db-admin-chip">
+                        <i class="bi bi-person-check"></i>
+                        <span id="adminEmailLabel">Admin</span>
+                    </span>
+                    <button class="btn btn-primary btn-sm" id="topQuickAddBtn">
+                        <i class="bi bi-plus-lg"></i> Quick Upload PDF
+                    </button>
+                </div>
+            </header>
+
+            <main class="db-content">
+
+                <!-- =====================================================
+                     1. OVERVIEW
+                     ===================================================== -->
+                <section id="sec-overview" class="tab-section active">
+                    <div class="db-banner">
+                        <div>
+                            <h3>Welcome to TU Sathi Admin Panel</h3>
+                            <p>Manage Tribhuvan University faculties, subjects, chapters, syllabus PDFs, old questions, board papers, student notes, and official news.</p>
+                        </div>
+                        <button class="btn btn-light" id="overviewSyncBtn">
+                            <i class="bi bi-cloud-arrow-down-fill"></i> Sync Official TU Data
+                        </button>
+                    </div>
+
+                    <div class="db-stats">
+                        <div class="db-stat-card" data-goto="courses">
+                            <div class="db-stat-icon"><i class="bi bi-mortarboard"></i></div>
+                            <div><span>Faculties</span><strong id="statCourses">0</strong></div>
+                        </div>
+                        <div class="db-stat-card" data-goto="subjects">
+                            <div class="db-stat-icon blue"><i class="bi bi-book"></i></div>
+                            <div><span>Subjects</span><strong id="statSubjects">0</strong></div>
+                        </div>
+                        <div class="db-stat-card" data-goto="chapters">
+                            <div class="db-stat-icon teal"><i class="bi bi-journal-text"></i></div>
+                            <div><span>Chapters</span><strong id="statChapters">0</strong></div>
+                        </div>
+                        <div class="db-stat-card" data-goto="resources">
+                            <div class="db-stat-icon amber"><i class="bi bi-file-earmark-pdf"></i></div>
+                            <div><span>PDF Resources</span><strong id="statResources">0</strong></div>
+                        </div>
+                        <div class="db-stat-card" data-goto="notices">
+                            <div class="db-stat-icon purple"><i class="bi bi-megaphone"></i></div>
+                            <div><span>News & Notices</span><strong id="statNotices">0</strong></div>
+                        </div>
+                        <div class="db-stat-card" data-goto="contributions">
+                            <div class="db-stat-icon rose"><i class="bi bi-inbox"></i></div>
+                            <div><span>Pending Notes</span><strong id="statPending">0</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="db-card">
+                        <div class="db-card-header">
+                            <h2 class="db-card-title"><i class="bi bi-lightning-charge"></i> Quick Actions</h2>
+                        </div>
+                        <div class="db-quick-grid">
+                            <button class="db-quick-btn" id="qaAddCourse"><i class="bi bi-plus-circle"></i> Add Faculty / Course</button>
+                            <button class="db-quick-btn" id="qaAddSubject"><i class="bi bi-book-half"></i> Add Subject</button>
+                            <button class="db-quick-btn" data-goto="chapters"><i class="bi bi-journal-plus"></i> Write Chapter Content</button>
+                            <button class="db-quick-btn" id="qaAddResource"><i class="bi bi-file-earmark-plus"></i> Upload Syllabus / PDF</button>
+                            <button class="db-quick-btn" id="qaAddNotice"><i class="bi bi-megaphone"></i> Post TU News</button>
+                            <button class="db-quick-btn" data-goto="contributions"><i class="bi bi-check2-square"></i> Review Student Notes</button>
+                        </div>
+                    </div>
+
+                    <div class="db-card">
+                        <div class="db-card-header">
+                            <h2 class="db-card-title"><i class="bi bi-megaphone"></i> Latest TU News & Announcements</h2>
+                            <button class="btn btn-secondary btn-sm" data-goto="notices">Manage All</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="db-table">
+                                <thead>
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Faculty</th>
+                                        <th>Category</th>
+                                        <th>Date</th>
+                                        <th>Link</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="overviewNoticesBody">
+                                    <tr><td colspan="5" class="empty-row">Loading...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =====================================================
+                     2. FACULTIES / COURSES CRUD
+                     ===================================================== -->
+                <section id="sec-courses" class="tab-section">
+                    <div class="db-card">
+                        <div class="db-card-header">
+                            <h2 class="db-card-title"><i class="bi bi-mortarboard"></i> All Faculties & Courses</h2>
+                            <div style="display:flex; gap:10px; align-items:center;">
+                                <input type="search" id="searchCourses" class="form-input" placeholder="Search faculty..." style="width:220px;">
+                                <button class="btn btn-primary" id="btnNewCourse"><i class="bi bi-plus-lg"></i> Add Faculty</button>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="db-table">
+                                <thead>
+                                    <tr>
+                                        <th>Icon</th>
+                                        <th>Name</th>
+                                        <th>Slug</th>
+                                        <th>Full Title</th>
+                                        <th>System</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="coursesBody">
+                                    <tr><td colspan="6" class="empty-row">Loading courses...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =====================================================
+                     3. SUBJECTS CRUD
+                     ===================================================== -->
+                <section id="sec-subjects" class="tab-section">
+                    <div class="db-card">
+                        <div class="db-card-header">
+                            <h2 class="db-card-title"><i class="bi bi-book"></i> Manage Subjects</h2>
+                            <button class="btn btn-primary" id="btnNewSubject"><i class="bi bi-plus-lg"></i> Add Subject</button>
+                        </div>
+
+                        <div class="filter-bar">
+                            <select id="filterSubCourse" class="form-select">
+                                <option value="">All Faculties</option>
+                            </select>
+                            <select id="filterSubLevel" class="form-select">
+                                <option value="">All Semesters / Years</option>
+                                <option value="1">1st Sem / Year</option>
+                                <option value="2">2nd Sem / Year</option>
+                                <option value="3">3rd Sem / Year</option>
+                                <option value="4">4th Sem / Year</option>
+                                <option value="5">5th Semester</option>
+                                <option value="6">6th Semester</option>
+                                <option value="7">7th Semester</option>
+                                <option value="8">8th Semester</option>
+                            </select>
+                            <input type="search" id="searchSubjects" class="form-input search-input" placeholder="Search by subject name or code...">
+                        </div>
+
+                        <div class="table-wrap">
+                            <table class="db-table">
+                                <thead>
+                                    <tr>
+                                        <th>Subject</th>
+                                        <th>Code</th>
+                                        <th>Faculty</th>
+                                        <th>Level</th>
+                                        <th>Chapters</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="subjectsBody">
+                                    <tr><td colspan="6" class="empty-row">Loading subjects...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =====================================================
+                     4. CHAPTERS CRUD (SIDEBAR + CONTENT EDITOR)
+                     ===================================================== -->
+                <section id="sec-chapters" class="tab-section">
+                    <div class="db-card">
+                        <div class="db-card-header">
+                            <h2 class="db-card-title"><i class="bi bi-journal-text"></i> Chapter Content Manager</h2>
+                            <a id="previewSubjectLink" href="/" target="_blank" class="btn btn-secondary btn-sm" style="display:none;">
+                                <i class="bi bi-eye"></i> Preview Subject Page
+                            </a>
+                        </div>
+
+                        <div class="filter-bar">
+                            <select id="chCourseSelect" class="form-select">
+                                <option value="">Select Faculty...</option>
+                            </select>
+                            <select id="chSubjectSelect" class="form-select" style="min-width:260px;">
+                                <option value="">Select Subject...</option>
+                            </select>
+                            <button class="btn btn-primary" id="btnNewChapter" disabled>
+                                <i class="bi bi-plus-lg"></i> Add Chapter
+                            </button>
+                        </div>
+
+                        <div class="chapters-layout">
+                            <div>
+                                <div style="font-size:12px; font-weight:700; color:#64748b; text-transform:uppercase; margin-bottom:8px;">
+                                    Chapters List (<span id="chapterCountLabel">0</span>)
+                                </div>
+                                <div id="chaptersList">
+                                    <div class="empty-row" style="background:#f8fafc; border-radius:8px; border:1px dashed #cbd5e1;">
+                                        Select a faculty and subject above to view or add chapters.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="chapterEditorWrap" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:18px;">
+                                <h3 id="chapterEditorTitle" style="margin:0 0 12px; font-size:15px;">Select or Add a Chapter</h3>
+                                <form id="chapterForm">
+                                    <input type="hidden" id="chapterIdInput">
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label class="form-label" for="chapterNumber">Chapter Number</label>
+                                            <input id="chapterNumber" type="number" min="1" class="form-input" value="1" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="chapterTitle">Chapter Title</label>
+                                            <input id="chapterTitle" type="text" class="form-input" placeholder="e.g. Stack and Queue" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="chapterSummary">Short Summary</label>
+                                        <input id="chapterSummary" type="text" class="form-input" placeholder="Brief overview shown under chapter title">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="chapterContent">Chapter Content (HTML or plain text supported)</label>
+                                        <div class="editor-toolbar">
+                                            <button type="button" data-insert="heading">+ Heading</button>
+                                            <button type="button" data-insert="para">+ Paragraph</button>
+                                            <button type="button" data-insert="list">+ Bullet List</button>
+                                            <button type="button" data-insert="code">+ Code Block</button>
+                                            <button type="button" data-insert="tip">+ Exam Tip</button>
+                                        </div>
+                                        <textarea id="chapterContent" class="form-textarea" rows="10" placeholder="Write clear chapter notes, definitions, formulas, examples..."></textarea>
+                                        <span class="form-hint">This content displays immediately on the right side when a student clicks this chapter on the subject detail page.</span>
+                                    </div>
+
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label class="form-label" for="chapterPdfUrl">Chapter PDF URL (Optional)</label>
+                                            <input id="chapterPdfUrl" type="url" class="form-input" placeholder="https://...">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="chapterPdfFile">Or Upload Chapter PDF (Optional)</label>
+                                            <input id="chapterPdfFile" type="file" accept=".pdf" class="form-input">
+                                        </div>
+                                    </div>
+
+                                    <div style="display:flex; gap:10px; margin-top:12px;">
+                                        <button type="submit" class="btn btn-primary" id="saveChapterBtn" disabled>
+                                            <i class="bi bi-check2-circle"></i> Save Chapter
+                                        </button>
+                                        <button type="button" class="btn btn-danger" id="deleteChapterBtn" style="display:none;">
+                                            <i class="bi bi-trash"></i> Delete Chapter
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =====================================================
+                     5. RESOURCES CRUD (NOTES / SYLLABUS / OLD Q / BOARD PAPERS)
+                     ===================================================== -->
+                <section id="sec-resources" class="tab-section">
+                    <div class="db-card">
+                        <div class="db-card-header">
+                            <h2 class="db-card-title"><i class="bi bi-file-earmark-pdf"></i> Notes, Syllabus, Old Questions & Board Papers</h2>
+                            <button class="btn btn-primary" id="btnNewResource"><i class="bi bi-plus-lg"></i> Add PDF Resource</button>
+                        </div>
+
+                        <div class="sub-tabs" id="resourceTypeTabs">
+                            <button class="sub-tab active" data-rtype="">All Types</button>
+                            <button class="sub-tab" data-rtype="syllabus">Syllabus</button>
+                            <button class="sub-tab" data-rtype="notes">Notes</button>
+                            <button class="sub-tab" data-rtype="old_questions">Old Questions</button>
+                            <button class="sub-tab" data-rtype="papers">Board Papers</button>
+                        </div>
+
+                        <div class="filter-bar">
+                            <select id="filterResCourse" class="form-select">
+                                <option value="">All Faculties</option>
+                            </select>
+                            <input type="search" id="searchResources" class="form-input search-input" placeholder="Search by document title or subject...">
+                        </div>
+
+                        <div class="table-wrap">
+                            <table class="db-table">
+                                <thead>
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Type</th>
+                                        <th>Faculty / Subject</th>
+                                        <th>Level</th>
+                                        <th>Source</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="resourcesBody">
+                                    <tr><td colspan="6" class="empty-row">Loading resources...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =====================================================
+                     6. TU NEWS & ANNOUNCEMENTS CRUD
+                     ===================================================== -->
+                <section id="sec-notices" class="tab-section">
+                    <div class="db-card">
+                        <div class="db-card-header">
+                            <h2 class="db-card-title"><i class="bi bi-megaphone"></i> TU News & Faculty Announcements</h2>
+                            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                                <button class="btn btn-secondary btn-sm" id="noticesSyncBtn"><i class="bi bi-arrow-repeat"></i> Sync Official TU</button>
+                                <button class="btn btn-danger btn-sm" id="btnDeleteAllNotices"><i class="bi bi-trash"></i> Delete All</button>
+                                <button class="btn btn-primary" id="btnNewNotice"><i class="bi bi-plus-lg"></i> Post News</button>
+                            </div>
+                        </div>
+
+                        <div class="filter-bar">
+                            <select id="filterNoticeFaculty" class="form-select">
+                                <option value="">All Faculties</option>
+                                <option value="All">General / All TU</option>
+                                <option value="BSc CSIT">BSc CSIT</option>
+                                <option value="BCA">BCA</option>
+                                <option value="BBA">BBA</option>
+                                <option value="BBS">BBS</option>
+                                <option value="BIT">BIT</option>
+                                <option value="BSC">BSc</option>
+                                <option value="BA">BA</option>
+                                <option value="BIM">BIM</option>
+                                <option value="BHM">BHM</option>
+                                <option value="B.Ed">B.Ed</option>
+                                <option value="IOST">IOST</option>
+                            </select>
+                            <input type="search" id="searchNotices" class="form-input search-input" placeholder="Search news titles...">
+                        </div>
+
+                        <div class="table-wrap">
+                            <table class="db-table">
+                                <thead>
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Faculty</th>
+                                        <th>Category</th>
+                                        <th>Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="noticesBody">
+                                    <tr><td colspan="5" class="empty-row">Loading notices...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =====================================================
+                     7. CONTRIBUTED NOTES QUEUE
+                     ===================================================== -->
+                <section id="sec-contributions" class="tab-section">
+                    <div class="db-card">
+                        <div class="db-card-header">
+                            <h2 class="db-card-title">Student Contributed Notes (PDF)</h2>
+                            <span class="form-hint">Approving a note automatically publishes the PDF on that subject's page!</span>
+                        </div>
+
+                        <div class="sub-tabs" id="contribStatusTabs">
+                            <button class="sub-tab active" data-cstatus="pending">Pending Review</button>
+                            <button class="sub-tab" data-cstatus="approved">Approved & Published</button>
+                            <button class="sub-tab" data-cstatus="rejected">Rejected</button>
+                            <button class="sub-tab" data-cstatus="">All</button>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table class="db-table">
+                                <thead>
+                                    <tr>
+                                        <th>Title & Type</th>
+                                        <th>Contributor</th>
+                                        <th>Course / Subject</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="contributionsBody">
+                                    <tr><td colspan="5" class="empty-row">Loading contributions...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =====================================================
+                     8. TU OFFICIAL SCRAPER
+                     ===================================================== -->
+                <section id="sec-scraper" class="tab-section">
+                    <div class="db-card">
+                        <div class="db-card-header">
+                            <h2 class="db-card-title"><i class="bi bi-arrow-repeat"></i> Official Tribhuvan University Scraper</h2>
+                            <button class="btn btn-success" id="btnRunFullSync"><i class="bi bi-cloud-arrow-down-fill"></i> Run Full TU Sync</button>
+                        </div>
+                        <p class="form-hint" style="margin-top:0; font-size:13px;">
+                            Pulls official updates directly from <strong>iost.tu.edu.np/notices</strong>,
+                            <strong>downloads?category=8</strong> (Bachelor Syllabus), and
+                            <strong>downloads?category=6</strong> (Model Questions).
+                        </p>
+
+                        <div class="filter-bar" style="margin-top:16px;">
+                            <input type="url" id="customScrapeUrl" class="form-input search-input" value="https://iost.tu.edu.np/downloads?category=8" placeholder="https://iost.tu.edu.np/...">
+                            <button class="btn btn-primary" id="btnCustomScrape"><i class="bi bi-search"></i> Extract PDFs from URL</button>
+                        </div>
+
+                        <div id="customScrapeBox" style="display:none; margin-top:16px;">
+                            <h3 id="customScrapeSummary" style="font-size:14px; margin:0 0 10px;">Results</h3>
+                            <div class="table-wrap">
+                                <table class="db-table">
+                                    <thead>
+                                        <tr><th>#</th><th>Document Title</th><th>File</th><th>Action</th></tr>
+                                    </thead>
+                                    <tbody id="customScrapeBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="db-card">
+                        <div class="db-card-header">
+                            <h2 class="db-card-title"><i class="bi bi-file-earmark-pdf"></i> Official TU Syllabus & Downloads</h2>
+                            <button class="btn btn-secondary btn-sm" id="btnRefreshDownloads"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="db-table">
+                                <thead>
+                                    <tr><th>S.N</th><th>Title</th><th>Category</th><th>Action</th></tr>
+                                </thead>
+                                <tbody id="scrapedDownloadsBody">
+                                    <tr><td colspan="4" class="empty-row">Loading official downloads...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =====================================================
+                     9. MESSAGES & SUBSCRIBERS
+                     ===================================================== -->
+                <section id="sec-inquiries" class="tab-section">
+                    <div class="db-card">
+                        <div class="db-card-header">
+                            <h2 class="db-card-title"><i class="bi bi-mailbox"></i> Contact Form Messages</h2>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="db-table">
+                                <thead>
+                                    <tr><th>Name</th><th>Email</th><th>Subject</th><th>Message</th><th>Date</th></tr>
+                                </thead>
+                                <tbody id="messagesBody">
+                                    <tr><td colspan="5" class="empty-row">Loading messages...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="db-card">
+                        <div class="db-card-header">
+                            <h2 class="db-card-title"><i class="bi bi-envelope-check"></i> Newsletter Subscribers</h2>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="db-table">
+                                <thead>
+                                    <tr><th>Email Address</th><th>Subscribed Date</th></tr>
+                                </thead>
+                                <tbody id="subscribersBody">
+                                    <tr><td colspan="2" class="empty-row">Loading subscribers...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         REUSABLE FORM MODAL
+         ===================================================== -->
+    <div class="db-modal-backdrop" id="formModal">
+        <div class="db-modal">
+            <div class="db-modal-header">
+                <h3 id="formModalTitle">Add Item</h3>
+                <button class="btn btn-secondary btn-sm" id="formModalClose" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <form id="modalForm" style="display:flex; flex-direction:column; flex:1; overflow:hidden;">
+                <div class="db-modal-body" id="formModalBody"></div>
+                <div class="db-modal-footer">
+                    <button type="button" class="btn btn-secondary" id="formModalCancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="formModalSubmit">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         CLEAN PDF PREVIEW MODAL
+         ===================================================== -->
+    <div class="db-modal-backdrop" id="pdfModal">
+        <div class="db-modal wide">
+            <div class="db-modal-header">
+                <h3 id="pdfModalTitle">PDF Preview</h3>
+                <div style="display:flex; gap:8px;">
+                    <a id="pdfModalOpenTab" href="#" target="_blank" class="btn btn-secondary btn-sm">
+                        <i class="bi bi-box-arrow-up-right"></i> Open in New Tab
+                    </a>
+                    <button class="btn btn-secondary btn-sm" id="pdfModalClose" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+                </div>
+            </div>
+            <div class="db-modal-body pdf-mode">
+                <iframe id="pdfModalFrame" title="PDF Preview"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="db-toast" role="status"></div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

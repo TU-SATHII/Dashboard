@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow,noarchive">
+    <title>Admin Sign In | TU Sathi Dashboard</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <main class="login-page">
+        <section class="login-card">
+            <div class="login-brand">
+                <div class="login-logo">TU</div>
+                <h1>TU Sathi Dashboard</h1>
+                <p>Sign in to manage faculties, chapters, PDFs & TU news</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="loginEmail">Administrator Email</label>
+                    <input
+                        id="loginEmail"
+                        type="email"
+                        class="form-input"
+                        placeholder="official.tusathi@gmail.com"
+                        required
+                        autocomplete="username"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="loginPassword">Password</label>
+                    <div class="pw-box">
+                        <input
+                            id="loginPassword"
+                            type="password"
+                            class="form-input"
+                            placeholder="Enter password"
+                            required
+                            autocomplete="current-password"
+                            style="padding-right: 40px;"
+                        >
+                        <button type="button" id="togglePw" aria-label="Show password">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" id="loginBtn" class="btn btn-primary" style="width: 100%; padding: 11px; margin-top: 6px;">
+                    <i class="bi bi-shield-lock"></i> Sign In to Dashboard
+                </button>
+
+                <div id="loginMsg" class="login-error" role="alert"></div>
+            </form>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="/" style="font-size: 13px; color: #64748b;">
+                    <i class="bi bi-arrow-left"></i> Back to TU Sathi Website
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        (function () {
+            function getApiBase() {
+                const host = window.location.hostname;
+                const port = window.location.port;
+                if (host === "localhost" || host === "127.0.0.1") {
+                    if (port === "5000") return "/api";
+                    return "http://localhost:5000/api";
+                }
+                return "https://backend-8imn.onrender.com/api";
+            }
+
+            const API_BASE = getApiBase();
+            const form = document.getElementById("loginForm");
+            const emailInput = document.getElementById("loginEmail");
+            const pwInput = document.getElementById("loginPassword");
+            const togglePw = document.getElementById("togglePw");
+            const btn = document.getElementById("loginBtn");
+            const msg = document.getElementById("loginMsg");
+
+            const savedEmail = localStorage.getItem("tu_admin_email");
+            if (savedEmail) emailInput.value = savedEmail;
+
+            // Redirect if already authenticated
+            const existingToken = localStorage.getItem("tu_admin_token");
+            if (existingToken) {
+                fetch(`${API_BASE}/auth/verify`, {
+                    headers: { Authorization: "Bearer " + existingToken }
+                }).then(r => {
+                    if (r.ok) window.location.replace("index.html");
+                }).catch(() => {});
+            }
+
+            togglePw.addEventListener("click", () => {
+                const isPw = pwInput.type === "password";
+                pwInput.type = isPw ? "text" : "password";
+                togglePw.innerHTML = isPw ? '<i class="bi bi-eye-slash"></i>' : '<i class="bi bi-eye"></i>';
+            });
+
+            function showMsg(text, ok = false) {
+                msg.textContent = text;
+                msg.className = "login-error show" + (ok ? " success" : "");
+            }
+
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                msg.className = "login-error";
+                const email = emailInput.value.trim();
+                const password = pwInput.value;
+
+                btn.disabled = true;
+                btn.innerHTML = '<i class="bi bi-hourglass-split"></i> Signing in...';
+
+                try {
+                    const res = await fetch(`${API_BASE}/auth/login`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ email, password })
+                    });
+                    const data = await res.json();
+
+                    if (res.ok && data.success && data.token) {
+                        localStorage.setItem("tu_admin_token", data.token);
+                        localStorage.setItem("tu_admin_email", email);
+                        sessionStorage.setItem("tu_admin_email", email);
+                        showMsg("Welcome back! Opening dashboard...", true);
+                        setTimeout(() => {
+                            window.location.href = "index.html";
+                        }, 350);
+                    } else {
+                        showMsg(data.message || "Invalid email or password.");
+                    }
+                } catch (err) {
+                    showMsg("Unable to reach server. Make sure the backend is running on port 5000.");
+                } finally {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="bi bi-shield-lock"></i> Sign In to Dashboard';
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
