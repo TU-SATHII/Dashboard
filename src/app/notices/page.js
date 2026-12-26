@@ -133,16 +133,16 @@ function NoticesContent() {
     return (
         <div className="db-card">
             <div className="db-card-header">
-                <h2 className="db-card-title">📣 TU News &amp; Faculty Announcements ({filtered.length})</h2>
+                <h2 className="db-card-title">TU News &amp; Faculty Announcements ({filtered.length})</h2>
                 <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
                     <button type="button" className="btn btn-secondary btn-sm" onClick={handleSync} disabled={syncing}>
-                        {syncing ? "Syncing..." : "🔄 Sync Official TU"}
+                        {syncing ? "Syncing..." : "Sync Official TU"}
                     </button>
                     <button type="button" className="btn btn-danger btn-sm" onClick={handleDeleteAll}>
-                        🗑 Delete All
+                        Delete All
                     </button>
                     <button type="button" className="btn btn-primary" onClick={() => openModal(null)}>
-                        ＋ Post News
+                        Post News
                     </button>
                 </div>
             </div>

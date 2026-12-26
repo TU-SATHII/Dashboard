@@ -69,7 +69,7 @@ export default function ContributionsPage() {
     return (
         <div className="db-card">
             <div className="db-card-header">
-                <h2 className="db-card-title">📥 Student Contributed Notes (PDF)</h2>
+                <h2 className="db-card-title">Student Contributed Notes (PDF)</h2>
                 <span className="form-hint">Approving a note automatically publishes the PDF on that subject&apos;s page.</span>
             </div>
 
@@ -138,17 +138,17 @@ export default function ContributionsPage() {
                                                     className="btn btn-blue btn-sm"
                                                     onClick={() => setPdfPreview({ title: c.title, url: filePath })}
                                                 >
-                                                    👁 PDF
+                                                    View PDF
                                                 </button>
                                             )}
                                             {c.status !== "approved" && (
                                                 <button type="button" className="btn btn-success btn-sm" onClick={() => handleApprove(c._id)}>
-                                                    ✓ Approve &amp; Publish
+                                                    Approve &amp; Publish
                                                 </button>
                                             )}
                                             {c.status === "pending" && (
                                                 <button type="button" className="btn btn-warning btn-sm" onClick={() => handleReject(c._id)}>
-                                                    ✕ Reject
+                                                    Reject
                                                 </button>
                                             )}
                                             <button type="button" className="btn btn-danger btn-sm" onClick={() => handleDelete(c._id)}>

@@ -153,11 +153,11 @@ function ChaptersContent() {
     return (
         <div className="db-card">
             <div className="db-card-header">
-                <h2 className="db-card-title">📑 Chapter Content Manager</h2>
+                <h2 className="db-card-title">Chapter Content Manager</h2>
                 <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
                     {previewHref && (
                         <a href={previewHref} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm">
-                            👁 Preview on Site
+                            Preview on Site
                         </a>
                     )}
                 </div>
@@ -198,7 +198,7 @@ function ChaptersContent() {
                     disabled={!selectedSubjectId}
                     onClick={() => prepareNewChapter(chapters.length + 1)}
                 >
-                    ＋ Add Chapter
+                    Add Chapter
                 </button>
             </div>
 
@@ -226,7 +226,7 @@ function ChaptersContent() {
                                 <div>
                                     <strong>Chapter {ch.number}: {ch.title}</strong>
                                     {ch.summary && <small>{ch.summary}</small>}
-                                    {ch.pdfUrl && <small style={{ color: "var(--info)" }}>📎 PDF attached</small>}
+                                    {ch.pdfUrl && <small style={{ color: "var(--info)" }}>PDF attached</small>}
                                 </div>
                                 <span style={{ color: "var(--subtle)" }}>›</span>
                             </button>
@@ -244,7 +244,7 @@ function ChaptersContent() {
                             className="btn btn-secondary btn-sm"
                             onClick={() => setPreviewMode(m => !m)}
                         >
-                            {previewMode ? "✏ Edit HTML" : "👁 Live Preview"}
+                            {previewMode ? "Edit HTML" : "Live Preview"}
                         </button>
                     </div>
 
@@ -343,11 +343,11 @@ function ChaptersContent() {
 
                         <div style={{ display: "flex", gap: "10px", marginTop: "12px" }}>
                             <button type="submit" className="btn btn-primary" disabled={!selectedSubjectId || saving}>
-                                {saving ? "Saving..." : "✓ Save Chapter"}
+                                {saving ? "Saving..." : "Save Chapter"}
                             </button>
                             {editingChapterId && (
                                 <button type="button" className="btn btn-danger" onClick={handleDelete}>
-                                    🗑 Delete Chapter
+                                    Delete Chapter
                                 </button>
                             )}
                         </div>

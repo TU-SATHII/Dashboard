@@ -68,9 +68,9 @@ export default function ScraperPage() {
         <div>
             <div className="db-card">
                 <div className="db-card-header">
-                    <h2 className="db-card-title">🔄 Official Tribhuvan University Scraper</h2>
+                    <h2 className="db-card-title">Official Tribhuvan University Scraper</h2>
                     <button type="button" className="btn btn-success" onClick={handleSync} disabled={syncing}>
-                        {syncing ? "Syncing..." : "🔄 Run Full TU Sync"}
+                        {syncing ? "Syncing..." : "Run Full TU Sync"}
                     </button>
                 </div>
 
@@ -90,7 +90,7 @@ export default function ScraperPage() {
                         required
                     />
                     <button type="submit" className="btn btn-primary" disabled={scraping}>
-                        {scraping ? "Extracting..." : "🔍 Extract PDFs from URL"}
+                        {scraping ? "Extracting..." : "Extract PDFs from URL"}
                     </button>
                 </form>
 
@@ -117,7 +117,7 @@ export default function ScraperPage() {
                                                         className="btn btn-blue btn-sm"
                                                         onClick={() => setPdfPreview({ title: p.title, url: p.url })}
                                                     >
-                                                        👁 Preview
+                                                        Preview
                                                     </button>
                                                 </td>
                                             </tr>
@@ -134,9 +134,9 @@ export default function ScraperPage() {
 
             <div className="db-card">
                 <div className="db-card-header">
-                    <h2 className="db-card-title">📄 Official TU Syllabus &amp; Downloads ({downloads.length})</h2>
+                    <h2 className="db-card-title">Official TU Syllabus &amp; Downloads ({downloads.length})</h2>
                     <button type="button" className="btn btn-secondary btn-sm" onClick={loadDownloads}>
-                        ↻ Refresh
+                        Refresh
                     </button>
                 </div>
 
@@ -160,7 +160,7 @@ export default function ScraperPage() {
                                                 className="btn btn-blue btn-sm"
                                                 onClick={() => setPdfPreview({ title: it.title, url: it.fileUrl })}
                                             >
-                                                👁 Preview PDF
+                                                Preview PDF
                                             </button>
                                         </td>
                                     </tr>

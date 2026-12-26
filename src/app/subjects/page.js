@@ -120,9 +120,9 @@ function SubjectsContent() {
     return (
         <div className="db-card">
             <div className="db-card-header">
-                <h2 className="db-card-title">📘 Manage Subjects ({filtered.length})</h2>
+                <h2 className="db-card-title">Manage Subjects ({filtered.length})</h2>
                 <button type="button" className="btn btn-primary" onClick={() => openModal(null)}>
-                    ＋ Add Subject
+                    Add Subject
                 </button>
             </div>
 
@@ -188,7 +188,7 @@ function SubjectsContent() {
                                                 href={`/chapters?course=${encodeURIComponent(cId || "")}&subject=${encodeURIComponent(s._id)}`}
                                                 className="btn btn-blue btn-sm"
                                             >
-                                                📑 Chapters
+                                                Chapters
                                             </Link>
                                             <button type="button" className="btn btn-secondary btn-sm" onClick={() => openModal(s)}>
                                                 Edit

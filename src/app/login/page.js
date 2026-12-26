@@ -87,14 +87,15 @@ export default function LoginPage() {
                                 type="button"
                                 onClick={() => setShowPw(s => !s)}
                                 aria-label="Toggle password visibility"
+                                style={{ fontSize: "12px", fontWeight: 600 }}
                             >
-                                {showPw ? "🙈" : "👁"}
+                                {showPw ? "Hide" : "Show"}
                             </button>
                         </div>
                     </div>
 
                     <button type="submit" disabled={loading} className="btn btn-primary" style={{ width: "100%", padding: "11px", marginTop: "8px" }}>
-                        {loading ? "Signing in..." : "🔒 Sign In to Dashboard"}
+                        {loading ? "Signing in..." : "Sign In to Dashboard"}
                     </button>
 
                     {alert && (

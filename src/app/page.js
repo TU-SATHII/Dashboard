@@ -76,54 +76,48 @@ export default function OverviewPage() {
                     </p>
                 </div>
                 <button type="button" onClick={handleSync} disabled={syncing} className="btn btn-light">
-                    {syncing ? "Syncing..." : "🔄 Sync Official TU Data"}
+                    {syncing ? "Syncing..." : "Sync Official TU Data"}
                 </button>
             </div>
 
             <div className="db-stats">
                 <Link href="/courses" className="db-stat-card">
-                    <div className="db-stat-icon">🎓</div>
                     <div><span>Faculties</span><strong>{stats.courses}</strong></div>
                 </Link>
                 <Link href="/subjects" className="db-stat-card">
-                    <div className="db-stat-icon blue">📘</div>
                     <div><span>Subjects</span><strong>{stats.subjects}</strong></div>
                 </Link>
                 <Link href="/chapters" className="db-stat-card">
-                    <div className="db-stat-icon">📑</div>
                     <div><span>Chapters</span><strong>{stats.chapters}</strong></div>
                 </Link>
                 <Link href="/resources" className="db-stat-card">
-                    <div className="db-stat-icon amber">📄</div>
                     <div><span>PDF Resources</span><strong>{stats.resources}</strong></div>
                 </Link>
                 <Link href="/notices" className="db-stat-card">
-                    <div className="db-stat-icon purple">📣</div>
                     <div><span>News &amp; Notices</span><strong>{stats.notices}</strong></div>
                 </Link>
                 <Link href="/contributions" className="db-stat-card">
-                    <div className="db-stat-icon rose">📥</div>
                     <div><span>Pending Notes</span><strong>{stats.pending}</strong></div>
                 </Link>
             </div>
 
             <div className="db-card">
                 <div className="db-card-header">
-                    <h2 className="db-card-title">⚡ Quick Actions</h2>
+                    <h2 className="db-card-title">Quick Actions</h2>
                 </div>
                 <div className="db-quick-grid">
-                    <Link href="/courses?new=1" className="db-quick-btn">＋ Add Faculty / Course</Link>
-                    <Link href="/subjects?new=1" className="db-quick-btn">📘 Add Subject</Link>
-                    <Link href="/chapters" className="db-quick-btn">📑 Write Chapter Content</Link>
-                    <Link href="/resources?new=1" className="db-quick-btn">📄 Upload Syllabus / PDF</Link>
-                    <Link href="/notices?new=1" className="db-quick-btn">📣 Post TU News</Link>
-                    <Link href="/contributions" className="db-quick-btn">✓ Review Student Notes</Link>
+                    <Link href="/courses?new=1" className="db-quick-btn">Add Faculty / Course</Link>
+                    <Link href="/subjects?new=1" className="db-quick-btn">Add Subject</Link>
+                    <Link href="/chapters" className="db-quick-btn">Write Chapter Content</Link>
+                    <Link href="/resources?new=1" className="db-quick-btn">Upload Syllabus / PDF</Link>
+                    <Link href="/notices?new=1" className="db-quick-btn">Post TU News</Link>
+                    <Link href="/contributions" className="db-quick-btn">Review Student Notes</Link>
                 </div>
             </div>
 
             <div className="db-card">
                 <div className="db-card-header">
-                    <h2 className="db-card-title">📣 Latest TU News &amp; Announcements</h2>
+                    <h2 className="db-card-title">Latest TU News &amp; Announcements</h2>
                     <Link href="/notices" className="btn btn-secondary btn-sm">Manage All</Link>
                 </div>
                 <div className="table-wrap">

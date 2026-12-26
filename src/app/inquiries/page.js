@@ -66,7 +66,7 @@ export default function InquiriesPage() {
         <div>
             <div className="db-card">
                 <div className="db-card-header">
-                    <h2 className="db-card-title">✉ Contact Form Messages ({messages.length})</h2>
+                    <h2 className="db-card-title">Contact Form Messages ({messages.length})</h2>
                 </div>
                 <div className="table-wrap">
                     <table className="db-table">
@@ -101,7 +101,7 @@ export default function InquiriesPage() {
                                         <td className="actions-cell">
                                             {!m.read && (
                                                 <button type="button" className="btn btn-secondary btn-sm" onClick={() => handleMarkRead(m._id)}>
-                                                    ✓ Read
+                                                    Mark Read
                                                 </button>
                                             )}
                                             <button type="button" className="btn btn-danger btn-sm" onClick={() => handleDeleteMessage(m._id)}>
@@ -120,7 +120,7 @@ export default function InquiriesPage() {
 
             <div className="db-card">
                 <div className="db-card-header">
-                    <h2 className="db-card-title">📬 Newsletter Subscribers ({subscribers.length})</h2>
+                    <h2 className="db-card-title">Newsletter Subscribers ({subscribers.length})</h2>
                 </div>
                 <div className="table-wrap">
                     <table className="db-table">

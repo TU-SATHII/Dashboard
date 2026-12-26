@@ -100,7 +100,7 @@ function CoursesContent() {
     return (
         <div className="db-card">
             <div className="db-card-header">
-                <h2 className="db-card-title">🎓 All Faculties &amp; Courses ({filtered.length})</h2>
+                <h2 className="db-card-title">All Faculties &amp; Courses ({filtered.length})</h2>
                 <div style={{ display: "flex", gap: "10px", alignItems: "center", flexWrap: "wrap" }}>
                     <input
                         type="search"
@@ -111,7 +111,7 @@ function CoursesContent() {
                         onChange={e => setSearch(e.target.value)}
                     />
                     <button type="button" className="btn btn-primary" onClick={() => openModal(null)}>
-                        ＋ Add Faculty
+                        Add Faculty
                     </button>
                 </div>
             </div>
@@ -120,7 +120,6 @@ function CoursesContent() {
                 <table className="db-table">
                     <thead>
                         <tr>
-                            <th>Icon</th>
                             <th>Name</th>
                             <th>Slug</th>
                             <th>Full Title</th>
@@ -130,11 +129,10 @@ function CoursesContent() {
                     </thead>
                     <tbody>
                         {loading ? (
-                            <tr><td colSpan={6} className="empty-row">Loading faculties...</td></tr>
+                            <tr><td colSpan={5} className="empty-row">Loading faculties...</td></tr>
                         ) : filtered.length > 0 ? (
                             filtered.map(c => (
                                 <tr key={c._id}>
-                                    <td style={{ fontSize: "20px" }}>{c.icon || "🎓"}</td>
                                     <td><strong>{c.name}</strong></td>
                                     <td><span className="slug-preview">{c.slug || slugify(c.name)}</span></td>
                                     <td>{c.subtitle}</td>
@@ -154,7 +152,7 @@ function CoursesContent() {
                                 </tr>
                             ))
                         ) : (
-                            <tr><td colSpan={6} className="empty-row">No faculties found.</td></tr>
+                            <tr><td colSpan={5} className="empty-row">No faculties found.</td></tr>
                         )}
                     </tbody>
                 </table>

@@ -193,9 +193,9 @@ function ResourcesContent() {
     return (
         <div className="db-card">
             <div className="db-card-header">
-                <h2 className="db-card-title">📄 Notes, Syllabus, Old Questions &amp; Board Papers ({filtered.length})</h2>
+                <h2 className="db-card-title">Notes, Syllabus, Old Questions &amp; Board Papers ({filtered.length})</h2>
                 <button type="button" className="btn btn-primary" onClick={() => openModal(null)}>
-                    ＋ Add PDF Resource
+                    Add PDF Resource
                 </button>
             </div>
 
@@ -270,7 +270,7 @@ function ResourcesContent() {
                                             className="btn btn-blue btn-sm"
                                             onClick={() => setPdfPreview({ title: r.title, url: r.filePath })}
                                         >
-                                            👁 PDF
+                                            View PDF
                                         </button>
                                         <button type="button" className="btn btn-secondary btn-sm" onClick={() => openModal(r)}>
                                             Edit

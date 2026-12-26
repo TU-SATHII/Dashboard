@@ -8,24 +8,24 @@ import { adminApi, getAdminToken, getSiteUrl } from "@/lib/api";
 const NAV_GROUPS = [
     {
         label: "Main",
-        items: [{ href: "/", icon: "▦", label: "Overview" }]
+        items: [{ href: "/", label: "Overview" }]
     },
     {
         label: "Academics",
         items: [
-            { href: "/courses", icon: "🎓", label: "Faculties / Courses" },
-            { href: "/subjects", icon: "📘", label: "Subjects" },
-            { href: "/chapters", icon: "📑", label: "Chapters Content" },
-            { href: "/resources", icon: "📄", label: "Notes, Syllabus & Papers" }
+            { href: "/courses", label: "Faculties / Courses" },
+            { href: "/subjects", label: "Subjects" },
+            { href: "/chapters", label: "Chapters Content" },
+            { href: "/resources", label: "Notes, Syllabus & Papers" }
         ]
     },
     {
         label: "Updates & Community",
         items: [
-            { href: "/notices", icon: "📣", label: "TU News & Notices" },
-            { href: "/contributions", icon: "📥", label: "Contributed Notes", badgeKey: "pending" },
-            { href: "/scraper", icon: "🔄", label: "TU Official Sync" },
-            { href: "/inquiries", icon: "✉", label: "Messages & Subscribers" }
+            { href: "/notices", label: "TU News & Notices" },
+            { href: "/contributions", label: "Contributed Notes", badgeKey: "pending" },
+            { href: "/scraper", label: "TU Official Sync" },
+            { href: "/inquiries", label: "Messages & Subscribers" }
         ]
     }
 ];
@@ -146,7 +146,6 @@ export default function AdminShell({ children }) {
                                         href={item.href}
                                         className={`db-nav-item${active ? " active" : ""}`}
                                     >
-                                        <span className="db-nav-icon">{item.icon}</span>
                                         <span>{item.label}</span>
                                         {item.badgeKey === "pending" && pendingCount > 0 && (
                                             <span className="db-nav-badge">{pendingCount}</span>
@@ -168,7 +167,7 @@ export default function AdminShell({ children }) {
                         ↗ Open Website
                     </a>
                     <button type="button" onClick={handleLogout} className="btn btn-ghost-light btn-sm">
-                        ⎋ Sign Out
+                        Sign Out
                     </button>
                 </div>
             </aside>
@@ -188,17 +187,17 @@ export default function AdminShell({ children }) {
                     </div>
 
                     <div className="db-topbar-right">
-                        <span className="db-admin-chip">👤 {adminEmail}</span>
+                        <span className="db-admin-chip">{adminEmail}</span>
                         <button
                             type="button"
                             className="btn btn-secondary btn-sm"
                             onClick={toggleTheme}
                             title="Toggle dark/light mode"
                         >
-                            {isDark ? "☀ Light" : "☾ Dark"}
+                            {isDark ? "Light" : "Dark"}
                         </button>
                         <Link href="/resources?new=1" className="btn btn-primary btn-sm">
-                            ＋ Upload PDF
+                            Upload PDF
                         </Link>
                     </div>
                 </header>
