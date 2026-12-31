@@ -111,6 +111,10 @@ export const adminApi = {
     updateChapter: (subjectId, chapterId, formData) => request(`/subjects/${subjectId}/chapters/${chapterId}`, { method: "PUT", body: formData }),
     deleteChapter: (subjectId, chapterId) => request(`/subjects/${subjectId}/chapters/${chapterId}`, { method: "DELETE" }),
 
+    // Subject Syllabus
+    getSyllabus: subjectId => request(`/subjects/${subjectId}/syllabus`).then(d => d?.syllabus || null),
+    updateSyllabus: (subjectId, payload) => request(`/subjects/${subjectId}/syllabus`, { method: "PUT", body: JSON.stringify(payload) }),
+
     // Resources (Notes / Syllabus / Old Questions / Board Papers)
     getResources: () => request("/resources").then(d => d?.resources || []),
     createResource: formData => request("/resources", { method: "POST", body: formData }),

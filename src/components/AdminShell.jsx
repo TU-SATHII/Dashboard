@@ -16,6 +16,7 @@ const NAV_GROUPS = [
             { href: "/courses", label: "Faculties / Courses" },
             { href: "/subjects", label: "Subjects" },
             { href: "/chapters", label: "Chapters Content" },
+            { href: "/syllabus", label: "Subject Syllabus" },
             { href: "/resources", label: "Notes, Syllabus & Papers" }
         ]
     },
@@ -35,6 +36,7 @@ const TITLES = {
     "/courses": "Faculties & Courses",
     "/subjects": "Subjects Management",
     "/chapters": "Chapters Content Manager",
+    "/syllabus": "Subject Syllabus Manager",
     "/resources": "Notes, Syllabus, Old Questions & Board Papers",
     "/notices": "TU News & Announcements",
     "/contributions": "Contributed Notes Review",
