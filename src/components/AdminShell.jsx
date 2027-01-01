@@ -17,6 +17,7 @@ const NAV_GROUPS = [
             { href: "/subjects", label: "Subjects" },
             { href: "/chapters", label: "Chapters Content" },
             { href: "/syllabus", label: "Subject Syllabus" },
+            { href: "/question-banks", label: "Question Banks" },
             { href: "/resources", label: "Notes, Syllabus & Papers" }
         ]
     },
@@ -37,6 +38,7 @@ const TITLES = {
     "/subjects": "Subjects Management",
     "/chapters": "Chapters Content Manager",
     "/syllabus": "Subject Syllabus Manager",
+    "/question-banks": "Question Banks Manager",
     "/resources": "Notes, Syllabus, Old Questions & Board Papers",
     "/notices": "TU News & Announcements",
     "/contributions": "Contributed Notes Review",

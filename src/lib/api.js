@@ -115,6 +115,12 @@ export const adminApi = {
     getSyllabus: subjectId => request(`/subjects/${subjectId}/syllabus`).then(d => d?.syllabus || null),
     updateSyllabus: (subjectId, payload) => request(`/subjects/${subjectId}/syllabus`, { method: "PUT", body: JSON.stringify(payload) }),
 
+    // Subject Question Banks
+    getQuestionBanks: subjectId => request(`/subjects/${subjectId}/question-banks`).then(d => d?.questionBanks || []),
+    createQuestionBank: (subjectId, payload) => request(`/subjects/${subjectId}/question-banks`, { method: "POST", body: JSON.stringify(payload) }),
+    updateQuestionBank: (subjectId, bankId, payload) => request(`/subjects/${subjectId}/question-banks/${bankId}`, { method: "PUT", body: JSON.stringify(payload) }),
+    deleteQuestionBank: (subjectId, bankId) => request(`/subjects/${subjectId}/question-banks/${bankId}`, { method: "DELETE" }),
+
     // Resources (Notes / Syllabus / Old Questions / Board Papers)
     getResources: () => request("/resources").then(d => d?.resources || []),
     createResource: formData => request("/resources", { method: "POST", body: formData }),

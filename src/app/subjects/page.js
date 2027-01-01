@@ -196,6 +196,12 @@ function SubjectsContent() {
                                             >
                                                 Syllabus
                                             </Link>
+                                            <Link
+                                                href={`/question-banks?course=${encodeURIComponent(cId || "")}&subject=${encodeURIComponent(s._id)}`}
+                                                className="btn btn-secondary btn-sm"
+                                            >
+                                                Question Banks
+                                            </Link>
                                             <button type="button" className="btn btn-secondary btn-sm" onClick={() => openModal(s)}>
                                                 Edit
                                             </button>
